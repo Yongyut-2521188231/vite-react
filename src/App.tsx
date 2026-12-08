@@ -86,11 +86,32 @@ function App() {
     <main className="page">
       <section className="calculator" aria-labelledby="page-title">
         <div className="eyebrow">VITAMIN D ESTIMATOR</div>
-        <h1 id="page-title">ประมาณระดับวิตามิน D หลังเพิ่ม</h1>
-        <p className="intro">
-          กรอกข้อมูล 4 ค่าและระดับวิตามิน D เดิมเพื่อคำนวณระดับรวมโดยประมาณ
-          (ใช้หน่วยเดียวกับผลตรวจ)
-        </p>
+        <h2 id="page-title">Formula for Estimating Vitamin D Levels</h2>
+        <section className="formula-guide" aria-label="คำอธิบายตัวแปรและสูตร">
+          <h3>คำอธิบายตัวแปร</h3>
+          <dl className="formula-variables">
+            <div>
+              <dt>VD2</dt>
+              <dd>Vitamin D2 supplement (IU/week)</dd>
+            </div>
+            <div>
+              <dt>Cr</dt>
+              <dd>Serum creatinine</dd>
+            </div>
+            <div>
+              <dt>Alb</dt>
+              <dd>Serum albumin</dd>
+            </div>
+            <div>
+              <dt>W</dt>
+              <dd>Weight</dd>
+            </div>
+          </dl>
+          <p className="formula-equation">
+            ระดับวิตามิน D ที่เพิ่มขึ้น = 30.326 + (0.00041 × VD2) + (5.386 × Cr) −
+            (4.081 × Alb) − (0.186 × W)
+          </p>
+        </section>
 
         <div className="input-grid">
           {fields.map(({ key, label, detail }, index) => (
@@ -179,14 +200,6 @@ function App() {
             )}
           </aside>
         )}
-
-        <p className="formula">
-          ค่าที่เพิ่มโดยประมาณ = 30.326 + 0.00041 × Vitamin D2 supplement +
-          5.386 × serum creatinine − 4.081 × serum albumin − 0.186 × weight
-        </p>
-        <p className="disclaimer">
-          ผลลัพธ์เป็นค่าประมาณจากสูตร ไม่ใช่การวินิจฉัยหรือคำแนะนำทางการแพทย์
-        </p>
       </section>
     </main>
   );
