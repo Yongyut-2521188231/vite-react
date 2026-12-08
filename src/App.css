@@ -52,6 +52,10 @@ h1 {
   font-weight: 650;
 }
 
+.field-full-row {
+  grid-column: 1 / -1;
+}
+
 .field-heading {
   display: flex;
   align-items: center;
@@ -109,14 +113,19 @@ h1 {
 }
 
 .result {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  gap: 10px;
   margin-top: 36px;
   padding: 22px 24px;
   border-radius: 14px;
   background: #eff6f1;
+}
+
+.result-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .result-label {
@@ -125,9 +134,25 @@ h1 {
 }
 
 .result-hint {
-  margin-top: 5px;
   color: #72847a;
   font-size: 0.82rem;
+}
+
+.result-increase {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #dce9df;
+  color: #51685c;
+  font-size: 0.88rem;
+}
+
+.result-increase output {
+  flex: 0 0 auto;
+  color: #27694f;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
 
 .result-value {
@@ -136,6 +161,17 @@ h1 {
   font-size: clamp(1.8rem, 5vw, 2.5rem);
   font-variant-numeric: tabular-nums;
   font-weight: 750;
+}
+
+.threshold-warning {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #ead7ad;
+  border-radius: 10px;
+  background: #fff9eb;
+  color: #76551c;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
 .formula {
@@ -167,8 +203,22 @@ h1 {
   }
 
   .result {
-    align-items: flex-start;
     padding: 18px;
+  }
+
+  .result-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .result-increase {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .result-increase output {
+    align-self: flex-start;
   }
 
   .result-value {
