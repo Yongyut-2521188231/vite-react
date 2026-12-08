@@ -177,13 +177,12 @@ function App() {
           <aside className="threshold-warning" role="status">
             <p>
               ค่าประมาณระดับวิตามิน D รวมต่ำกว่า 30
-              ควรปรึกษาบุคลากรทางการแพทย์ก่อนปรับอาหารเสริม
             </p>
 
             {recommendedSupplement ? (
               <>
                 <p>
-                  Vitamin D2 supplement ขั้นต่ำที่ทำให้ค่าคาดการณ์ ≥ 30 คือ{" "}
+                  Vitamin D2 supplement ที่ควรเสริมเพื่อให้ได้วิตามิน D ในร่างกายเกิน 30 คือ{" "}
                   <strong>
                     {recommendedSupplement.toLocaleString()} IU/week
                   </strong>
